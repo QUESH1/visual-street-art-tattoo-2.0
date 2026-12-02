@@ -337,7 +337,35 @@ function setupEventVideos() {
   });
 }
 
+// catálogo de joias: filtro por formato (uma joia pode estar em mais de uma categoria)
+function setupJewelFilters() {
+  const buttons = document.querySelectorAll('.filter[data-filter]');
+  if (!buttons.length) return;
+  const cards = document.querySelectorAll('.catalog .product');
+  const notes = document.querySelectorAll('.cat-note');
+  const empty = document.querySelector('.cat-empty');
+
+  function apply(cat) {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = cat === 'todas' || card.dataset.cats.split(' ').includes(cat);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    notes.forEach((n) => { n.hidden = n.dataset.cat !== cat; });
+    if (empty) empty.hidden = shown > 0;
+    buttons.forEach((b) => {
+      const on = b.dataset.filter === cat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+}
+
 setupMenu();
+setupJewelFilters();
 setupEventVideos();
 setupArtistPage();
 setupWhatsApp();

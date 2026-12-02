@@ -79,44 +79,85 @@
       <div class="head">
         <span class="eyebrow">Valores</span>
         <h2 class="h-display h-xs">Perfurações &amp; Valores</h2>
-        <p class="lead">Cada valor inclui joia inicial e todo o procedimento. Confirme condições e disponibilidade direto pelo WhatsApp.</p>
+        <p class="lead">Valores iniciais por categoria. Confirme o valor final e a disponibilidade direto pelo WhatsApp.</p>
       </div>
       <div class="price-list">
-        <div class="price-row"><div><div class="name">Helix</div><div class="sub">Cartilagem da orelha</div></div><span class="badge">Valor a confirmar</span><a class="text-link" href="#contato" data-whatsapp="Olá! Qual o valor do piercing Helix?">Perguntar no WhatsApp</a></div>
-        <div class="price-row"><div><div class="name">Septo</div><div class="sub">Nariz</div></div><span class="badge">Valor a confirmar</span><a class="text-link" href="#contato" data-whatsapp="Olá! Qual o valor do piercing de Septo?">Perguntar no WhatsApp</a></div>
-        <div class="price-row"><div><div class="name">Daith</div><div class="sub">Cartilagem da orelha</div></div><span class="badge">Valor a confirmar</span><a class="text-link" href="#contato" data-whatsapp="Olá! Qual o valor do piercing Daith?">Perguntar no WhatsApp</a></div>
-        <div class="price-row"><div><div class="name">Sobrancelha</div><div class="sub">Facial</div></div><span class="badge">Valor a confirmar</span><a class="text-link" href="#contato" data-whatsapp="Olá! Qual o valor do piercing de Sobrancelha?">Perguntar no WhatsApp</a></div>
-        <div class="price-row"><div><div class="name">Nostril</div><div class="sub">Nariz</div></div><span class="badge">Valor a confirmar</span><a class="text-link" href="#contato" data-whatsapp="Olá! Qual o valor do piercing Nostril?">Perguntar no WhatsApp</a></div>
+        <div class="price-row"><div><div class="name">Auriculares</div><div class="sub">Lóbulo, hélix, conch, tragus, rook, daith, flat, forward helix e scapha</div></div><div class="price"><span class="from">Valor inicial</span><span class="value">R$ 150</span></div><a class="text-link" href="#contato" data-whatsapp="Olá! Quero fazer um piercing auricular. Qual o valor?">Perguntar no WhatsApp</a></div>
+        <div class="price-row"><div><div class="name">Faciais</div><div class="sub">Nostril, septo, sobrancelha, labret, side labret, medusa, vertical labret e bridge</div></div><div class="price"><span class="from">Valor inicial</span><span class="value">R$ 150</span></div><a class="text-link" href="#contato" data-whatsapp="Olá! Quero fazer um piercing facial. Qual o valor?">Perguntar no WhatsApp</a></div>
+        <div class="price-row"><div><div class="name">Corporais</div><div class="sub">Mamilo</div></div><div class="price"><span class="from">Valor inicial</span><span class="value">R$ 150</span></div><a class="text-link" href="#contato" data-whatsapp="Olá! Quero fazer um piercing de mamilo. Qual o valor?">Perguntar no WhatsApp</a></div>
+        <div class="price-row"><div><div class="name">Corporais</div><div class="sub">Umbigo</div></div><div class="price"><span class="from">Valor inicial</span><span class="value">R$ 180</span></div><a class="text-link" href="#contato" data-whatsapp="Olá! Quero fazer um piercing de umbigo. Qual o valor?">Perguntar no WhatsApp</a></div>
+        <div class="price-row"><div><div class="name">Avançadas</div><div class="sub">Surface e microdermal</div></div><div class="price"><span class="from">Valor inicial</span><span class="value">R$ 200</span></div><a class="text-link" href="#contato" data-whatsapp="Olá! Quero fazer um piercing surface ou microdermal. Qual o valor?">Perguntar no WhatsApp</a></div>
         <div class="price-row"><div><div class="name">Industrial</div><div class="sub">Cartilagem da orelha</div></div><span class="badge">Valor a confirmar</span><a class="text-link" href="#contato" data-whatsapp="Olá! Qual o valor do piercing Industrial?">Perguntar no WhatsApp</a></div>
       </div>
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="block alt" id="joias">
     <div class="container">
       <div class="head">
         <span class="eyebrow">Catálogo</span>
         <h2 class="h-display h-xs">Joias</h2>
-        <p class="lead">Catálogo visual das joias, sem carrinho ou pagamento online. Escolha uma peça e finalize o interesse pelo WhatsApp.</p>
+        <p class="lead">Joias organizadas pelo formato, já que uma mesma peça pode servir em várias perfurações. Por isso, algumas aparecem em mais de uma categoria. Sem carrinho ou pagamento online: escolha uma peça e finalize o interesse pelo WhatsApp.</p>
       </div>
-      <div class="grid-4">
-        <article class="product">
-          <div class="ph"><span class="ph-label">Joia de piercing</span></div>
-          <div class="meta"><span class="title">Joia de piercing</span><span class="badge">Informações em atualização</span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse em uma joia de piercing.">Tenho Interesse</a></div>
+
+      <div class="filters" role="group" aria-label="Categorias de joias">
+        <button class="filter is-active" type="button" data-filter="todas" aria-pressed="true">Todas</button>
+        <button class="filter" type="button" data-filter="labret" aria-pressed="false">Labret</button>
+        <button class="filter" type="button" data-filter="barbell-curvo" aria-pressed="false">Barbell curvo</button>
+        <button class="filter" type="button" data-filter="argolas-lisas" aria-pressed="false">Argolas lisas</button>
+        <button class="filter" type="button" data-filter="argolas-ornamentadas" aria-pressed="false">Argolas ornamentadas</button>
+        <button class="filter" type="button" data-filter="umbigo" aria-pressed="false">Umbigo</button>
+        <button class="filter" type="button" data-filter="topos" aria-pressed="false">Topos de rosca</button>
+      </div>
+
+      <div class="cat-notes" aria-live="polite">
+        <p class="cat-note" data-cat="labret" hidden><strong>Labret:</strong> haste reta com base achatada. Lóbulo, tragus, conch, hélix, forward hélix, scapha, nostril, labret, side labret, medusa, Madonna e Monroe. Também recebe os topos de rosca.</p>
+        <p class="cat-note" data-cat="barbell-curvo" hidden><strong>Barbell curvo:</strong> haste curva. Sobrancelha, rook, vertical labret, jestrum, angel fangs, entre outras.</p>
+        <p class="cat-note" data-cat="argolas-lisas" hidden><strong>Argolas lisas:</strong> lóbulo, septo e daith.</p>
+        <p class="cat-note" data-cat="argolas-ornamentadas" hidden><strong>Argolas ornamentadas:</strong> principalmente septo e daith.</p>
+        <p class="cat-note" data-cat="umbigo" hidden><strong>Joias de umbigo:</strong> de uso exclusivo no umbigo.</p>
+        <p class="cat-note" data-cat="topos" hidden><strong>Topos ornamentados de rosca:</strong> podem ser usados em diferentes perfurações que aceitam hastes compatíveis, como as do grupo Labret.</p>
+      </div>
+
+      <div class="grid-4 catalog">
+        <article class="product" data-cats="labret topos">
+          <div class="ph"><img src="img/joias/joia-1.jpg" alt="Topo cluster com cristal" loading="lazy"></div>
+          <div class="meta"><span class="title">Topo cluster com cristal</span><span class="tags"><span class="tag">Topo de rosca</span><span class="tag">Labret</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Topo cluster com cristal.">Tenho Interesse</a></div>
         </article>
-        <article class="product">
-          <div class="ph"><span class="ph-label">Joia de piercing</span></div>
-          <div class="meta"><span class="title">Joia de piercing</span><span class="badge">Informações em atualização</span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse em uma joia de piercing.">Tenho Interesse</a></div>
+        <article class="product" data-cats="argolas-ornamentadas">
+          <div class="ph"><img src="img/joias/joia-2.jpg" alt="Argola ornamentada com cristais" loading="lazy"></div>
+          <div class="meta"><span class="title">Argola ornamentada com cristais</span><span class="tags"><span class="tag">Argola ornamentada</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Argola ornamentada com cristais.">Tenho Interesse</a></div>
         </article>
-        <article class="product">
-          <div class="ph"><span class="ph-label">Joia de piercing</span></div>
-          <div class="meta"><span class="title">Joia de piercing</span><span class="badge">Informações em atualização</span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse em uma joia de piercing.">Tenho Interesse</a></div>
+        <article class="product" data-cats="labret topos">
+          <div class="ph"><img src="img/joias/joia-3.jpg" alt="Topo com três pedras" loading="lazy"></div>
+          <div class="meta"><span class="title">Topo com três pedras</span><span class="tags"><span class="tag">Topo de rosca</span><span class="tag">Labret</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Topo com três pedras.">Tenho Interesse</a></div>
         </article>
-        <article class="product">
-          <div class="ph"><span class="ph-label">Joia de piercing</span></div>
-          <div class="meta"><span class="title">Joia de piercing</span><span class="badge">Informações em atualização</span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse em uma joia de piercing.">Tenho Interesse</a></div>
+        <article class="product" data-cats="umbigo">
+          <div class="ph"><img src="img/joias/joia-4.jpg" alt="Banana de umbigo com cristais" loading="lazy"></div>
+          <div class="meta"><span class="title">Banana de umbigo com cristais</span><span class="tags"><span class="tag">Umbigo</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Banana de umbigo com cristais.">Tenho Interesse</a></div>
+        </article>
+        <article class="product" data-cats="labret topos">
+          <div class="ph"><img src="img/joias/joia-5.jpg" alt="Topo curvo com pedras e cristais" loading="lazy"></div>
+          <div class="meta"><span class="title">Topo curvo com pedras e cristais</span><span class="tags"><span class="tag">Topo de rosca</span><span class="tag">Labret</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Topo curvo com pedras e cristais.">Tenho Interesse</a></div>
+        </article>
+        <article class="product" data-cats="labret topos">
+          <div class="ph"><img src="img/joias/joia-6.jpg" alt="Topo flor com cristal" loading="lazy"></div>
+          <div class="meta"><span class="title">Topo flor com cristal</span><span class="tags"><span class="tag">Topo de rosca</span><span class="tag">Labret</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Topo flor com cristal.">Tenho Interesse</a></div>
+        </article>
+        <article class="product" data-cats="argolas-ornamentadas">
+          <div class="ph"><img src="img/joias/joia-7.jpg" alt="Argola dupla com cristais" loading="lazy"></div>
+          <div class="meta"><span class="title">Argola dupla com cristais</span><span class="tags"><span class="tag">Argola ornamentada</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Argola dupla com cristais.">Tenho Interesse</a></div>
+        </article>
+        <article class="product" data-cats="umbigo">
+          <div class="ph"><img src="img/joias/joia-8.jpg" alt="Banana de umbigo com cristal" loading="lazy"></div>
+          <div class="meta"><span class="title">Banana de umbigo com cristal</span><span class="tags"><span class="tag">Umbigo</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Banana de umbigo com cristal.">Tenho Interesse</a></div>
+        </article>
+        <article class="product" data-cats="labret topos">
+          <div class="ph"><img src="img/joias/joia-9.jpg" alt="Topo com cristal e bolinhas" loading="lazy"></div>
+          <div class="meta"><span class="title">Topo com cristal e bolinhas</span><span class="tags"><span class="tag">Topo de rosca</span><span class="tag">Labret</span></span><a class="btn btn-outline btn-xs" href="#contato" data-whatsapp="Olá! Tenho interesse na joia Topo com cristal e bolinhas.">Tenho Interesse</a></div>
         </article>
       </div>
+      <p class="cat-empty" hidden>Fotos desta categoria em breve. Quer ver o que temos? <a class="text-link" href="#contato" data-whatsapp="Olá! Quero ver as joias desta categoria.">Pergunte no WhatsApp</a></p>
     </div>
   </section>
 
