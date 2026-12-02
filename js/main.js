@@ -337,8 +337,102 @@ function setupEventVideos() {
   });
 }
 
+// catálogo de joias: entrada ao rolar + visualizador de fotos (teclado, setas e deslizar no celular)
+function setupJewelGallery() {
+  const grid = document.querySelector('.catalog');
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll('.product'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !reduce) {
+    grid.classList.add('reveal-ready');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    cards.forEach((c) => io.observe(c));
+  }
+
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Foto ampliada da joia');
+  lb.innerHTML =
+    '<button class="lb-close" type="button" aria-label="Fechar">×</button>' +
+    '<button class="lb-nav lb-prev" type="button" aria-label="Joia anterior">‹</button>' +
+    '<button class="lb-nav lb-next" type="button" aria-label="Próxima joia">›</button>' +
+    '<div class="lb-stage"><div class="lb-frame"><img alt=""></div>' +
+    '<div class="lb-bar"><span class="lb-count"></span><a class="btn btn-primary btn-sm lb-cta" href="#contato">Tenho Interesse</a></div></div>';
+  document.body.appendChild(lb);
+
+  const img = lb.querySelector('img');
+  const count = lb.querySelector('.lb-count');
+  const cta = lb.querySelector('.lb-cta');
+  let current = 0;
+  let opener = null;
+
+  function show(i) {
+    current = (i + cards.length) % cards.length;
+    const card = cards[current];
+    const src = card.querySelector('img');
+    const link = card.querySelector('a[data-whatsapp]');
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt;
+    count.innerHTML = `Nº <span>${String(current + 1).padStart(2, '0')}</span> / ${String(cards.length).padStart(2, '0')}`;
+    cta.href = link.href;
+    if (link.target) { cta.target = link.target; cta.rel = link.rel; }
+    else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+  }
+  function open(i, trigger) {
+    opener = trigger;
+    show(i);
+    lb.classList.add('open');
+    document.body.classList.add('lb-open');
+    lb.querySelector('.lb-close').focus();
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.body.classList.remove('lb-open');
+    if (opener) opener.focus();
+  }
+
+  cards.forEach((card, i) => {
+    card.querySelector('.shot').addEventListener('click', (e) => open(i, e.currentTarget));
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  cta.addEventListener('click', close);
+
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(current - 1);
+    else if (e.key === 'ArrowRight') show(current + 1);
+    else if (e.key === 'Tab') {
+      const f = lb.querySelectorAll('button, a[href]');
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  let x0 = null;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
+
 setupMenu();
 setupEventVideos();
+setupJewelGallery();
 setupArtistPage();
 setupWhatsApp();
 setupCarousel();
